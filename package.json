@@ -1,0 +1,55 @@
+{
+  "name": "openclaw-win-node",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Production-ready OpenClaw Windows desktop node",
+  "type": "module",
+  "main": "dist/main.js",
+  "scripts": {
+    "check": "tsc -p tsconfig.json --noEmit",
+    "build": "tsc -p tsconfig.json",
+    "start": "electron .",
+    "test": "tsx --test test/**/*.test.ts",
+    "dist:win": "npm run build && electron-builder --win nsis portable",
+    "pack": "npm run build && electron-builder --dir"
+  },
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "build": {
+    "appId": "com.openclaw.windows-node",
+    "productName": "OpenClaw Windows Node",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**/*",
+      "package.json"
+    ],
+    "asar": true,
+    "win": {
+      "target": [
+        "nsis",
+        "portable"
+      ],
+      "artifactName": "OpenClaw-Windows-Node-${version}-${arch}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true
+    }
+  },
+  "dependencies": {
+    "ws": "^8.18.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.13.5",
+    "@types/ws": "^8.18.1",
+    "electron": "^34.3.0",
+    "electron-builder": "^25.1.8",
+    "tsx": "^4.19.3",
+    "typescript": "^5.8.2"
+  }
+}
